@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+过程留存/
+*.docx
+*.xlsx
+*.pdf
+*.log
+Thumbs.db
+.DS_Store
