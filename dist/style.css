@@ -1,0 +1,56 @@
+:root {color-scheme:light;--ink:#172c27;--paper:#f6f6f0;--green:#c5f480;--line:#cdd3c8;font:16px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+* {box-sizing:border-box}
+body,p,h1,h2,h3,blockquote {margin:0}
+body {min-height:100vh}
+header {background:var(--ink);color:#fafbf2}
+.bar,main {max-width:1160px;margin:auto;padding-inline:clamp(18px,5vw,64px)}
+.bar,.heading,.meta,.choices,footer,.intro,.brand {display:flex;align-items:center}
+.bar,.heading,.meta,footer,.intro {justify-content:space-between}
+.bar {min-height:58px}
+.brand {font-weight:750;letter-spacing:.08em;gap:10px}
+.brand i {display:grid;place-items:start center;width:26px;height:26px;background:var(--green);color:var(--ink);font: bold 2.3rem/1 Georgia;border-radius:5px}
+.header-note {font-size:.84rem;color:#dae1d5}
+.intro {padding:clamp(28px,4vw,54px) 0;gap:25px}
+h1 {font-size:clamp(2.35rem,5vw,4.2rem);line-height:1.15;letter-spacing:-.06em;font-weight:850}
+h1 span {background:linear-gradient(transparent 70%,var(--green) 70%)}
+.intro p {margin-top:16px;color:#4b5b52}
+.poster {width:210px;height:128px;display:grid;place-items:center;overflow:hidden}
+.film {position:relative;width:174px;height:84px;background:var(--green);transform:rotate(-8deg);border:2px solid var(--ink);box-shadow:6px 6px var(--ink);display:flex;align-items:center;justify-content:space-evenly}
+.film::before,.film::after {content:"";height:5px;position:absolute;left:6px;right:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 16px)}
+.film::before {top:5px}.film::after {bottom:5px}
+.film b,.film strong {font:bold 2.8rem/1 Georgia}
+.wave {width:78px;height:34px;background:var(--ink);clip-path:polygon(0 46%,9% 46%,12% 22%,17% 75%,23% 12%,29% 82%,34% 3%,42% 88%,48% 20%,54% 76%,60% 1%,67% 82%,72% 27%,78% 66%,84% 14%,91% 46%,100% 46%,100% 55%,89% 55%,85% 38%,79% 90%,72% 50%,65% 100%,60% 31%,54% 98%,48% 43%,41% 100%,35% 33%,30% 100%,23% 39%,17% 95%,12% 51%,10% 55%,0 55%)}
+.desk {display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel {min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(19px,2.5vw,30px)}
+.heading {gap:12px;margin-bottom:19px}
+h2 {font-size:1.22rem;letter-spacing:-.03em}
+h3 {font-size:.95rem;margin:22px 0 6px}
+button,textarea,input {font:inherit;color:inherit}
+button {cursor:pointer;font-weight:650;border-radius:7px;padding:9px 17px;line-height:1.5}
+button:disabled {opacity:.55;cursor:wait}
+:focus-visible {outline:3px solid #36755c;outline-offset:3px}
+.link {background:none;border:0;padding:4px;color:#436b54;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+.primary {background:var(--ink);color:white;border:1px solid var(--ink)}
+.primary:hover {background:#294c40}.secondary {background:#fff;border:1px solid #abb7a8}
+textarea,input {width:100%;border:1px solid #bfc9bd;background:#fbfcf8;border-radius:7px;padding:12px;line-height:1.7}
+textarea {display:block;resize:vertical}
+#script {height:217px;min-height:140px}
+.meta,.small,.tag,small,footer {font-size:.84rem;color:#4b5e50}
+.meta {margin:7px 0 18px}.small {margin:8px 0 0}
+details {border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+summary {cursor:pointer;font-size:.93rem;font-weight:650}
+details p {margin:10px 0}
+label:not(h2 label) {display:block;margin:14px 0 6px;font-weight:650;font-size:.93rem}
+details textarea {margin:8px 0}
+.tag {background:#edf1e9;border-radius:5px;padding:2px 9px}
+.quote {background:#e8f2df;border-left:4px solid #628548;border-radius:0 7px 7px 0;padding:16px 18px}
+blockquote {font-family:"Songti SC","SimSun",serif;font-weight:700;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.6;margin:6px 0 1px;overflow-wrap:anywhere}
+#context {white-space:pre-wrap;max-height:230px;overflow:auto}
+mark {background:#c5f480;color:#102b1e}
+.choices {gap:10px;flex-wrap:wrap;margin-top:20px}
+.record {margin-top:20px}.record button {margin-top:16px}
+#status:not(:empty),#saved:not(:empty) {margin-top:12px;color:#664015}
+footer {margin-top:32px;border-top:1px solid var(--line);padding:16px 0 24px}
+[hidden] {display:none!important}
+@media(max-width:720px){.desk {grid-template-columns:1fr}.poster {width:115px}.film {transform:rotate(-8deg) scale(.58)}.poster {display:flex;align-items:center;justify-content:center}.film {flex-shrink:0}.intro {gap:0}.header-note {font-size:.78rem}}
+@media(max-width:480px){.poster {display:none}}

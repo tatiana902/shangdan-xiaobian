@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从你的短视频口播原稿里找出适合做开头的那一句。">
+  <title>商单小编 · 口播改稿台</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/jszip.min.js"></script><script defer src="imports.js"></script><script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><i aria-hidden="true">“</i> 商单小编</div><span class="header-note">口播创作工具</span></div></header>
+<main>
+  <section class="intro"><div><h1>从原稿里，<br>找到<span>第一句。</span></h1><p>放入完整口播稿，比较原来的开头和编辑建议。</p></div>
+    <div class="poster" aria-hidden="true"><div class="film"><b>“</b><span class="wave"></span><strong>”</strong></div></div>
+  </section>
+  <div class="desk">
+    <section class="panel"><div class="heading"><h2><label for="script">脚本原稿</label></h2><button type="button" class="link" id="example">载入示例</button></div>
+      <label for="scriptFile">上传口播稿</label><input id="scriptFile" type="file" accept=".docx,.xlsx,.pdf,.txt,.md,.csv,.tsv"><textarea id="script" maxlength="6000" placeholder="把你真正会念出来的那版脚本贴在这里…" spellcheck="false"></textarea>
+      <div class="meta"><span>开头与正文放在一起</span><span id="count"></span></div>
+      <button id="analyze" class="primary">分析开场</button><p class="small" id="mode"></p>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel output" aria-live="polite"><div class="heading"><h2>开场建议</h2><span class="tag" id="source">待分析</span></div>
+      <p id="empty">完成分析后，在这里比较建议与原稿。</p>
+      <div id="result" hidden>
+        <div class="quote"><small id="decision"></small><blockquote id="quote"></blockquote></div>
+        <h3>为什么选这句</h3><p id="reason"></p>
+        <details class="context"><summary>在原稿中定位这句话</summary><p id="context"></p></details>
+        <div class="choices"><button class="primary" id="adopt">采用建议</button><button class="secondary" id="retain">保留原开头</button></div>
+      </div>
+    </section>
+  </div>
+  <section class="record panel" id="record" hidden><div class="heading"><h2>我的改稿决定</h2><span class="tag" id="choice"></span></div>
+    <label for="finalText">最终开头（可以自己再改）</label><textarea id="finalText" rows="2"></textarea>
+    <label for="note">选择理由</label><input id="note" placeholder="例如：这句更像我说话，但我还想把它读短一点。">
+    <button class="primary" id="save">下载本次改稿记录</button><p role="status" id="saved"></p>
+  </section>
+  <footer>商单小编<span>短视频脚本工作台</span></footer>
+</main></body></html>

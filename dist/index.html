@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商单小编 · 商单脚本工作台</title>
+<meta name="description" content="把品牌 brief、博主风格和拍摄条件写进一份可反复修改的商单稿。">
+<link rel="stylesheet" href="studio.css"><script defer src="studio-core.js"></script><script defer src="vendor/jszip.min.js"></script><script defer src="word.js"></script><script defer src="imports.js"></script><script defer src="voice.js"></script><script defer src="workflow.js"></script><script defer src="studio.js"></script>
+</head><body>
+<header class="appHeader"><div class="top"><div class="brand"><span class="brandMark" aria-hidden="true">“</span>商单小编</div><span id="saveStatus" role="status">本机工作区</span></div></header>
+<main>
+<div class="workspace">
+<nav aria-label="创作流程"><h2>商单脚本</h2>
+<button data-page="voice" aria-current="step">博主风格卡</button>
+<button data-page="brand">解读 brief</button>
+<button data-page="writing">写稿与返修</button>
+<h2>已有稿件</h2>
+<button data-page="existing">修改脚本或大纲</button>
+</nav><div class="stage"><p id="generationStatus" class="caseNote" role="status" hidden></p>
+<section id="voice" data-section>
+<div class="stagehead"><div><h1>博主风格卡</h1><p>上传作品或人设资料，提炼有原句支撑的写作习惯，供商单写稿时使用。</p></div><button type="button" class="soft danger" data-clear="voice">清空当前风格资料</button></div>
+<div class="sheet"><div class="resultTop"><h2>作品与人设</h2></div>
+<div class="creatorTools"><label for="creatorSelect">当前博主</label><select id="creatorSelect"></select><button type="button" class="textButton" id="newCreator">新建风格卡</button><button type="button" class="textButton danger" id="deleteCreator">删除当前博主</button></div>
+<form id="creatorForm" hidden><label for="creatorName">博主名称</label><input id="creatorName" maxlength="60" required><button class="soft">创建并切换</button><button type="button" class="textButton" id="cancelCreator">取消</button></form>
+<div data-upload="samples,persona"></div><details class="sources"><summary>查看或粘贴作品与人设</summary>
+<label for="samples">历史作品</label><textarea id="samples" rows="5" placeholder="贴入过往脚本、大纲或帖子。多篇可用标题或空行隔开。"></textarea>
+<label for="persona">人设与受众</label><textarea id="persona" rows="2" placeholder="你通常跟谁说话？账号里有哪些表达习惯或忌用词？"></textarea>
+</details></div>
+<div class="sheet output" id="profilePanel"><div class="resultTop"><h2>风格总结</h2><small id="profileStats"></small></div>
+<label id="autoAnalyzeOption" class="check" hidden><input type="checkbox" id="autoAnalyze">上传后自动用 AI 深入分析</label>
+<div id="voiceCards" aria-live="polite"></div><details class="sources" id="earlierStyle" hidden><summary>查看素材变动前保存的风格卡</summary><pre id="earlierText"></pre></details><details class="sources" id="styleEditor"><summary>查看或编辑用于写稿的风格卡</summary><label for="style">写稿时使用的规则</label><p class="hint" id="styleHint">可以编辑当前总结，也可以直接填写自己的风格要求。</p><textarea id="style" rows="5" placeholder="可按六项编辑风格规则…"></textarea>
+</details><div class="actions"><button class="soft" data-task="style">用 AI 深入分析</button><button class="soft" id="checkStyle" hidden>已核对，沿用这张风格卡</button> <button class="primary" data-next="brand">带入风格，解读 brief</button></div></div></section>
+<section id="brand" data-section hidden>
+<div class="stagehead"><div><h1>解读品牌 brief</h1><p>上传本单 brief 和模板，补充创意与拍摄条件，再生成 Word 脚本。</p></div><button type="button" class="soft danger" data-clear="brand">清空本单需求</button></div>
+<p class="carry" id="brandCarry"></p>
+<div class="sectionGrid brandGrid">
+<div class="sheet"><div data-upload="brief,template,reference"></div><label for="brief">品牌 brief 原文</label><textarea id="brief" rows="5" placeholder="粘贴合作目标、必提卖点、禁用表述和交付要求"></textarea>
+<div class="pair"><div><label for="scope">本单适用范围</label><input id="scope" maxlength="500" placeholder="城市、店型、产品或活动分支"></div>
+<div><label for="format">交付类型</label><select id="format"><option value="">跟随本单 brief</option><option>视频脚本</option><option>图文笔记</option><option>合作大纲</option></select></div></div>
+<label class="check"><input type="checkbox" id="singleScope">这个 brief 有多个分支，本单只执行其中一个</label>
+<label for="template">脚本模板</label><textarea id="template" rows="2" placeholder="可直接粘贴表头、示例行或段落格式，保留品牌要求的顺序。"></textarea>
+<button class="textButton" id="useTemplate">使用通用分镜表头</button>
+<div class="pair"><div><label for="idea">我的创作想法</label><textarea id="idea" rows="3" placeholder="你想从哪个故事或问题切入？"></textarea></div><div><label for="resources">实际拍摄条件与经历</label><textarea id="resources" rows="3" placeholder="真实使用情况、出镜人、能拍到的场景或道具…"></textarea></div></div>
+<label for="reference">需要对照的脚本或大纲 <em>选填</em></label><textarea id="reference" rows="2" placeholder="已有构思时，放在这里一起核对主线、遗漏和冲突。"></textarea>
+<div class="actions"><button class="primary" data-task="draft">生成脚本并下载 Word</button><button class="soft" data-task="brief">只看需求解读</button></div></div>
+<div class="sheet output"><label for="reading">需求解读与待确认项</label><p class="hint" id="readingHint">逐项核对后直接编辑。写初稿时将同时参考这份解读和 brief 原文。</p><textarea id="reading" rows="6" placeholder="品牌必提、禁用词、模板要求、可拍内容、待确认问题…"></textarea>
+<button class="soft" id="checkReading" hidden>已核对，沿用这份解读</button></div></div></section>
+<section id="writing" data-section hidden>
+<div class="stagehead"><div><h1>写稿与返修</h1><p>按本单模板写稿，带着品牌反馈修改当前版本。</p></div><div class="headerActions"><button type="button" class="soft danger" data-clear="writing">清空脚本与返修</button><button class="primary" data-task="draft">生成脚本并下载 Word</button></div></div>
+<div class="sectionGrid writingGrid">
+<div class="sheet output"><label class="panelTitle" for="draft">当前脚本</label><p class="hint">下方正文可编辑，返修会使用最新内容。</p><textarea id="draft" rows="10" placeholder="生成或导入的脚本会显示在这里"></textarea>
+<details class="sources"><summary>上传修改意见或已有草稿</summary><div data-upload="feedback,draft"></div></details><label for="feedback">本轮修改意见</label><textarea id="feedback" rows="2" placeholder="例如：第二段缩到两句，保留指定产品名，把特写换成可实拍的场景。"></textarea>
+<div class="actions"><button class="primary" data-task="rewrite">修改并下载 Word</button><button class="soft" data-export="draft">下载当前 Word</button></div><div id="draftHistory"></div></div>
+<aside class="sheet basisPanel" aria-labelledby="materialsTitle"><h2 id="materialsTitle">本次写稿资料</h2><p class="carry" id="writeCarry"></p><div id="materials"></div></aside>
+</div></section>
+<section id="existing" data-section hidden>
+<div class="stagehead"><div><h1>修改已有脚本或大纲</h1><p>上传原稿和修改意见，之后可在最新版本上继续修改。</p></div><button type="button" class="soft danger" data-clear="existing">清空原稿与改稿</button></div>
+<div class="sectionGrid brandGrid">
+<div class="sheet"><div data-upload="original,changes"></div><label for="kind">稿件类型</label><select id="kind"><option>脚本</option><option>大纲</option></select>
+<label for="original">已有稿件原文</label><textarea id="original" rows="6" placeholder="粘贴需要调整的脚本或大纲。"></textarea>
+<button id="compare" class="textButton">带入 brief 解读，核对原稿</button>
+<label for="changes">本轮修改意见</label><textarea id="changes" rows="3" placeholder="指出想改哪一部分，也可以标明必须保留的内容。"></textarea>
+<label class="check"><input type="checkbox" id="attach">沿用本单的 brief、模板、风格卡和拍摄条件</label>
+<button class="primary" id="reviseExisting" data-task="editOriginal">按意见修改原稿</button></div>
+<div class="sheet output"><label for="edited">当前修改稿</label><textarea id="edited" rows="8" placeholder="第一轮修改稿将在这里显示，也可手动编辑。"></textarea>
+<div class="actions"><button class="soft" id="restartOriginal" data-task="editOriginal" hidden>另从原稿改一版</button><button class="soft" data-export="edited">下载当前 Word</button></div><div id="editedHistory"></div></div></div></section>
+<footer><span id="connection">正在检查生成服务…</span></footer>
+</div></div>
+</main>
+<div id="notice" role="status" hidden></div>
+</body></html>
